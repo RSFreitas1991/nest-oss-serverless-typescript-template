@@ -1,0 +1,42 @@
+service: my-nest-oss
+plugins:
+  - serverless-deployment-bucket
+
+frameworkVersion: '3'
+
+package:
+  patterns:
+    - '!**/*.spec.js'
+    - '!**/*.spec.js.map'
+    - '!test/**'
+    - '!src/**'
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  stage: ${opt:stage, "dev"}
+  region: ${opt:region, "us-east-1"}
+  timeout: 30
+  # iam:
+  #   role: ${file(./serverless/provider/iam.role.yml)}
+  deploymentBucket:
+    name: ${self:custom.DEPLOYMENT_BUCKET}
+  environment: ${file(./serverless/provider/environment.yml)}
+  apiGateway:
+    binaryMediaTypes:
+      - 'application/json'
+      - '*/*'
+
+functions:
+  api:
+    handler: dist/main.handler
+    timeout: 29
+    events:
+      - httpApi:
+          method: ANY
+          path: /{proxy+}
+      - httpApi:
+          method: ANY
+          path: /
+
+custom: ${file(./serverless/custom/variables.yml)}
