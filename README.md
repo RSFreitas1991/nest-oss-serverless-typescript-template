@@ -89,6 +89,8 @@ npm run test:e2e
 │   └── provider/
 │       ├── environment.yml
 │       └── iam.yml
+├── .vscode/               # VS Code workspace settings
+│   └── settings.json      # Editor configuration
 ├── eslint.config.mjs      # ESLint configuration
 ├── tsconfig.json          # TypeScript configuration
 ├── tsconfig.build.json    # Build-specific TypeScript config
@@ -97,6 +99,8 @@ npm run test:e2e
 ├── serverless.yml         # Serverless Framework configuration
 └── package.json           # Project dependencies and scripts
 ```
+
+> Note: The `dist/`, `coverage/`, `.serverless/`, and `.webpack/` folders are hidden in VS Code by default. This is configured in `.vscode/settings.json` under `files.exclude` and `search.exclude`.
 
 ## Configuration
 
@@ -136,7 +140,18 @@ The `.swcrc` is configured with:
 
 ### Serverless
 
-Package configuration excludes:
+Package configuration excl
+
+### VS Code
+
+Workspace settings include:
+
+- **Format on save** enabled
+- **Auto-fix ESLint issues** on save
+- **Organize imports** on save
+- **Prettier** as default formatter for TS/JS/JSON
+- **TypeScript** preferences: relative imports, auto-imports enabled
+- **File exclusions** for build artifacts and dependencies (node_modules, dist, .serverless, coverage)udes:
 
 - Test files (`*.spec.js`)
 - Source files (TypeScript originals)
@@ -144,22 +159,22 @@ Package configuration excludes:
 
 ## Available Scripts
 
-| Script              | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `npm run build`     | Build with NestJS CLI (default tsc)               |
-| `npm run build:swc` | Build with SWC (fast compilation with minify)     |
-| `npm start`         | Start application                                 |
-| `npm start:dev`     | Start in watch mode for development               |
-| `npm start:debug`   | Start in debug mode                               |
-| `npm start:prod`    | Start production build                            |
-| `npm run format`    | Format code with Prettier                         |
-| `npm run lint`      | Run ESLint and auto-fix                           |
-| `npm test`          | Run unit tests                                    |
-| `npm run test:watch`| Run tests in watch mode                           |
-| `npm run test:cov`  | Run tests with coverage                           |
-| `npm run test:e2e`  | Run end-to-end tests                              |
-| `npm run deploy:dev`| Install, build with SWC, and deploy to dev        |
-| `npm run remove:dev`| Remove the deployed stack from dev                |
+| Script               | Description                                   |
+| -------------------- | --------------------------------------------- |
+| `npm run build`      | Build with NestJS CLI (default tsc)           |
+| `npm run build:swc`  | Build with SWC (fast compilation with minify) |
+| `npm start`          | Start application                             |
+| `npm start:dev`      | Start in watch mode for development           |
+| `npm start:debug`    | Start in debug mode                           |
+| `npm start:prod`     | Start production build                        |
+| `npm run format`     | Format code with Prettier                     |
+| `npm run lint`       | Run ESLint and auto-fix                       |
+| `npm test`           | Run unit tests                                |
+| `npm run test:watch` | Run tests in watch mode                       |
+| `npm run test:cov`   | Run tests with coverage                       |
+| `npm run test:e2e`   | Run end-to-end tests                          |
+| `npm run deploy:dev` | Install, build with SWC, and deploy to dev    |
+| `npm run remove:dev` | Remove the deployed stack from dev            |
 
 ## Deployment (OSS Serverless)
 
